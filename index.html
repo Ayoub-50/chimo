@@ -1,0 +1,1257 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مائدة رمضان | وصفات رمضانية فاخرة</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Scheherazade+New:wght@400;700;800&family=Tajawal:wght@300;400;500;700&family=Cinzel+Decorative:wght@400;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ─── VARIABLES ─── */
+    :root {
+      --night:    #0a0d14;
+      --deep:     #10131f;
+      --surface:  #161b2e;
+      --card:     #1c2238;
+      --border:   rgba(212,175,55,0.18);
+      --gold:     #d4af37;
+      --gold2:    #f0d060;
+      --gold3:    #a07820;
+      --crimson:  #8b1a2a;
+      --teal:     #0d7377;
+      --text:     #e8dcc8;
+      --muted:    #8a8070;
+      --white:    #fff8ee;
+      --radius:   16px;
+      --radius-lg:24px;
+      --glow:     0 0 40px rgba(212,175,55,0.15);
+    }
+
+    /* ─── RESET ─── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Tajawal', sans-serif;
+      background: var(--night);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ─── GEOMETRIC BACKGROUND ─── */
+    body::before {
+      content: '';
+      position: fixed; inset: 0; z-index: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 20% 10%, rgba(212,175,55,0.06) 0%, transparent 60%),
+        radial-gradient(ellipse 60% 50% at 80% 80%, rgba(13,115,119,0.07) 0%, transparent 60%),
+        radial-gradient(ellipse 40% 30% at 50% 50%, rgba(139,26,42,0.05) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    /* ─── SCROLLBAR ─── */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--deep); }
+    ::-webkit-scrollbar-thumb { background: var(--gold3); border-radius: 3px; }
+
+    /* ─── NAVBAR ─── */
+    #navbar {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 5vw;
+      height: 70px;
+      background: rgba(10,13,20,0.85);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+      transition: all .4s;
+    }
+    #navbar.scrolled { height: 58px; background: rgba(10,13,20,0.97); }
+
+    .nav-logo {
+      font-family: 'Scheherazade New', serif;
+      font-size: 1.6rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, var(--gold), var(--gold2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      letter-spacing: 1px;
+    }
+    .nav-logo span { font-size: 1.1rem; opacity: .7; }
+
+    .nav-links {
+      display: flex; gap: 2rem; list-style: none;
+    }
+    .nav-links a {
+      color: var(--text); text-decoration: none; font-size: .9rem;
+      font-weight: 500; letter-spacing: .5px;
+      padding-bottom: 2px;
+      border-bottom: 2px solid transparent;
+      transition: all .3s;
+    }
+    .nav-links a:hover { color: var(--gold); border-color: var(--gold); }
+
+    .nav-search-btn {
+      background: linear-gradient(135deg, var(--gold3), var(--gold));
+      border: none; cursor: pointer;
+      width: 38px; height: 38px; border-radius: 50%;
+      display: grid; place-items: center;
+      font-size: 1rem; color: var(--night);
+      transition: transform .3s, box-shadow .3s;
+    }
+    .nav-search-btn:hover { transform: scale(1.1); box-shadow: 0 0 20px rgba(212,175,55,.4); }
+
+    .burger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; }
+    .burger span { width: 24px; height: 2px; background: var(--gold); border-radius: 2px; transition: all .3s; }
+
+    /* ─── HERO ─── */
+    #hero {
+      position: relative; z-index: 1;
+      min-height: 100vh;
+      display: grid; place-items: center;
+      padding: 80px 5vw 40px;
+      overflow: hidden;
+    }
+
+    /* Crescent Moon */
+    .crescent {
+      position: absolute; top: 8%; right: 8%;
+      width: 120px; height: 120px; border-radius: 50%;
+      background: transparent;
+      box-shadow: -25px 5px 0 10px rgba(212,175,55,0.25);
+      animation: moonFloat 6s ease-in-out infinite;
+      opacity: .7;
+    }
+    /* Stars */
+    .star {
+      position: absolute;
+      width: 4px; height: 4px;
+      background: var(--gold2);
+      border-radius: 50%;
+      animation: twinkle 3s ease-in-out infinite;
+    }
+
+    @keyframes moonFloat {
+      0%,100% { transform: translateY(0) rotate(-10deg); }
+      50% { transform: translateY(-12px) rotate(-10deg); }
+    }
+    @keyframes twinkle {
+      0%,100% { opacity: .3; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.4); }
+    }
+
+    /* Geometric ornament */
+    .geo-ornament {
+      position: absolute; bottom: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, var(--gold), var(--gold2), var(--gold), transparent);
+    }
+
+    .hero-inner {
+      text-align: center; max-width: 800px;
+      animation: heroFadeIn .9s ease forwards;
+    }
+    @keyframes heroFadeIn {
+      from { opacity: 0; transform: translateY(30px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero-tag {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(212,175,55,0.1);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 18px;
+      font-size: .8rem; color: var(--gold);
+      letter-spacing: 2px; text-transform: uppercase;
+      margin-bottom: 24px;
+    }
+    .hero-tag::before, .hero-tag::after { content: '✦'; font-size: .6rem; }
+
+    .hero-title {
+      font-family: 'Scheherazade New', serif;
+      font-size: clamp(3rem, 8vw, 6rem);
+      font-weight: 800;
+      line-height: 1.1;
+      background: linear-gradient(160deg, var(--white) 30%, var(--gold) 70%, var(--gold2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 16px;
+    }
+    .hero-sub {
+      font-size: 1.1rem; color: var(--muted); line-height: 1.8;
+      max-width: 540px; margin: 0 auto 40px;
+    }
+
+    .hero-actions { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+
+    .btn-primary {
+      padding: 14px 36px; border-radius: 999px;
+      background: linear-gradient(135deg, var(--gold3), var(--gold));
+      color: var(--night); font-weight: 700; font-size: 1rem;
+      border: none; cursor: pointer;
+      transition: all .3s;
+      box-shadow: 0 4px 24px rgba(212,175,55,0.3);
+      font-family: 'Tajawal', sans-serif;
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 32px rgba(212,175,55,0.5); }
+
+    .btn-outline {
+      padding: 14px 36px; border-radius: 999px;
+      background: transparent;
+      color: var(--gold); font-weight: 600; font-size: 1rem;
+      border: 1.5px solid rgba(212,175,55,0.4); cursor: pointer;
+      transition: all .3s;
+      font-family: 'Tajawal', sans-serif;
+    }
+    .btn-outline:hover { background: rgba(212,175,55,0.08); border-color: var(--gold); }
+
+    /* Meal of the day card */
+    #hero-meal {
+      margin-top: 50px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      display: flex; gap: 0;
+      max-width: 700px; margin: 50px auto 0;
+      box-shadow: 0 20px 60px rgba(0,0,0,.4), var(--glow);
+      cursor: pointer;
+      transition: transform .3s, box-shadow .3s;
+      animation: heroFadeIn 1.1s ease forwards;
+    }
+    #hero-meal:hover { transform: translateY(-4px); box-shadow: 0 28px 70px rgba(0,0,0,.5), 0 0 60px rgba(212,175,55,.2); }
+
+    #hero-meal-img {
+      width: 220px; min-height: 200px;
+      object-fit: cover; flex-shrink: 0;
+    }
+    .hero-meal-info { padding: 28px; text-align: right; display: flex; flex-direction: column; justify-content: center; }
+    .hero-meal-label {
+      font-size: .7rem; letter-spacing: 2px; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 10px; font-weight: 600;
+    }
+    .hero-meal-name {
+      font-family: 'Scheherazade New', serif;
+      font-size: 1.6rem; font-weight: 700; color: var(--white);
+      margin-bottom: 8px; line-height: 1.3;
+    }
+    .hero-meal-cat {
+      font-size: .85rem; color: var(--muted); margin-bottom: 18px;
+    }
+    .hero-meal-cat span { color: var(--teal); }
+    .btn-sm {
+      align-self: flex-start;
+      padding: 8px 20px; border-radius: 999px;
+      background: rgba(212,175,55,0.1); border: 1px solid var(--border);
+      color: var(--gold); font-size: .85rem; cursor: pointer;
+      font-family: 'Tajawal', sans-serif; font-weight: 600;
+      transition: all .3s;
+    }
+    .btn-sm:hover { background: var(--gold); color: var(--night); }
+
+    /* ─── SEARCH SECTION ─── */
+    #search-section {
+      position: relative; z-index: 1;
+      padding: 70px 5vw;
+      background: var(--deep);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-header { text-align: center; margin-bottom: 40px; }
+    .section-label {
+      font-size: .75rem; letter-spacing: 3px; color: var(--gold);
+      text-transform: uppercase; font-weight: 600; margin-bottom: 12px;
+    }
+    .section-title {
+      font-family: 'Scheherazade New', serif;
+      font-size: clamp(1.8rem, 4vw, 3rem);
+      font-weight: 700; color: var(--white);
+      margin-bottom: 12px;
+    }
+    .section-divider {
+      width: 80px; height: 2px; margin: 16px auto 0;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    }
+
+    .search-box {
+      max-width: 640px; margin: 0 auto;
+      display: flex; gap: 12px; align-items: center;
+    }
+    .search-input-wrap {
+      flex: 1; position: relative;
+    }
+    .search-input-wrap input {
+      width: 100%; padding: 16px 52px 16px 20px;
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 999px; color: var(--text);
+      font-size: 1rem; font-family: 'Tajawal', sans-serif;
+      outline: none; transition: border-color .3s, box-shadow .3s;
+    }
+    .search-input-wrap input::placeholder { color: var(--muted); }
+    .search-input-wrap input:focus { border-color: var(--gold); box-shadow: 0 0 0 4px rgba(212,175,55,0.1); }
+    .search-icon {
+      position: absolute; left: 18px; top: 50%; transform: translateY(-50%);
+      color: var(--muted); font-size: 1.1rem; pointer-events: none;
+    }
+    #search-btn {
+      padding: 16px 32px; border-radius: 999px;
+      background: linear-gradient(135deg, var(--gold3), var(--gold));
+      color: var(--night); font-weight: 700; font-size: .95rem;
+      border: none; cursor: pointer;
+      font-family: 'Tajawal', sans-serif;
+      transition: all .3s; white-space: nowrap;
+    }
+    #search-btn:hover { transform: translateY(-1px); box-shadow: 0 6px 24px rgba(212,175,55,.4); }
+
+    /* ─── CATEGORIES ─── */
+    #categories-section {
+      position: relative; z-index: 1;
+      padding: 80px 5vw;
+    }
+
+    .cats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+      gap: 16px;
+      margin-top: 40px;
+    }
+    .cat-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px 16px;
+      text-align: center; cursor: pointer;
+      transition: all .35s cubic-bezier(.4,0,.2,1);
+      position: relative; overflow: hidden;
+    }
+    .cat-card::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(135deg, rgba(212,175,55,0.08), transparent);
+      opacity: 0; transition: opacity .35s;
+    }
+    .cat-card:hover::before { opacity: 1; }
+    .cat-card:hover {
+      border-color: rgba(212,175,55,.4);
+      transform: translateY(-4px);
+      box-shadow: 0 12px 36px rgba(0,0,0,.3), 0 0 20px rgba(212,175,55,.1);
+    }
+    .cat-card.active {
+      border-color: var(--gold);
+      background: rgba(212,175,55,0.08);
+    }
+    .cat-img {
+      width: 70px; height: 70px; object-fit: contain;
+      margin: 0 auto 14px; display: block;
+      border-radius: 50%;
+      filter: drop-shadow(0 4px 12px rgba(0,0,0,.5));
+      transition: transform .3s;
+    }
+    .cat-card:hover .cat-img { transform: scale(1.08) rotate(-3deg); }
+    .cat-name {
+      font-size: .9rem; font-weight: 600; color: var(--text);
+      transition: color .3s;
+    }
+    .cat-card:hover .cat-name { color: var(--gold); }
+
+    /* ─── MEALS GRID ─── */
+    #meals-section {
+      position: relative; z-index: 1;
+      padding: 0 5vw 80px;
+    }
+
+    .meals-header {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 32px; flex-wrap: wrap; gap: 12px;
+    }
+    .meals-title {
+      font-family: 'Scheherazade New', serif;
+      font-size: 1.6rem; font-weight: 700; color: var(--white);
+    }
+    .meals-count {
+      font-size: .85rem; color: var(--muted);
+      background: var(--card); border: 1px solid var(--border);
+      padding: 6px 16px; border-radius: 999px;
+    }
+
+    .meals-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 24px;
+    }
+
+    .meal-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      cursor: pointer;
+      transition: all .35s cubic-bezier(.4,0,.2,1);
+      position: relative;
+    }
+    .meal-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(212,175,55,.35);
+      box-shadow: 0 20px 50px rgba(0,0,0,.4), 0 0 30px rgba(212,175,55,.12);
+    }
+    .meal-card-img-wrap {
+      position: relative; overflow: hidden;
+      height: 200px;
+    }
+    .meal-card-img {
+      width: 100%; height: 100%; object-fit: cover;
+      transition: transform .5s ease;
+    }
+    .meal-card:hover .meal-card-img { transform: scale(1.07); }
+
+    .meal-card-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(180deg, transparent 40%, rgba(10,13,20,.9) 100%);
+    }
+    .meal-card-badge {
+      position: absolute; top: 12px; right: 12px;
+      background: rgba(10,13,20,.8); backdrop-filter: blur(8px);
+      border: 1px solid var(--border);
+      border-radius: 999px; padding: 4px 12px;
+      font-size: .72rem; color: var(--gold);
+      letter-spacing: 1px; font-weight: 600;
+    }
+    .meal-card-fav {
+      position: absolute; top: 12px; left: 12px;
+      background: rgba(10,13,20,.7); backdrop-filter: blur(8px);
+      border: 1px solid var(--border);
+      border-radius: 50%; width: 34px; height: 34px;
+      display: grid; place-items: center;
+      font-size: .9rem; cursor: pointer;
+      transition: all .3s; color: var(--muted);
+    }
+    .meal-card-fav.active { color: #e54b4b; border-color: rgba(229,75,75,.4); }
+    .meal-card-fav:hover { transform: scale(1.15); }
+
+    .meal-card-body { padding: 18px; }
+    .meal-card-name {
+      font-family: 'Scheherazade New', serif;
+      font-size: 1.2rem; font-weight: 700; color: var(--white);
+      margin-bottom: 8px; line-height: 1.35;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .meal-card-meta {
+      display: flex; gap: 8px; align-items: center; flex-wrap: wrap;
+    }
+    .meta-tag {
+      font-size: .75rem; color: var(--muted);
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.06);
+      padding: 3px 10px; border-radius: 999px;
+    }
+    .meta-tag.area { color: var(--teal); border-color: rgba(13,115,119,.2); background: rgba(13,115,119,.08); }
+
+    /* ─── LOADER ─── */
+    .loader-wrap {
+      grid-column: 1 / -1;
+      display: flex; justify-content: center; align-items: center;
+      padding: 60px;
+    }
+    .loader {
+      width: 50px; height: 50px;
+      border: 3px solid var(--border);
+      border-top-color: var(--gold);
+      border-radius: 50%;
+      animation: spin .8s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .empty-state {
+      grid-column: 1 / -1; text-align: center; padding: 80px 20px;
+    }
+    .empty-icon { font-size: 4rem; margin-bottom: 16px; opacity: .4; }
+    .empty-text { color: var(--muted); font-size: 1.1rem; }
+
+    /* ─── MODAL ─── */
+    #modal-overlay {
+      position: fixed; inset: 0; z-index: 2000;
+      background: rgba(0,0,0,.7); backdrop-filter: blur(12px);
+      display: none; place-items: center; padding: 20px;
+      overflow-y: auto;
+    }
+    #modal-overlay.open { display: grid; }
+
+    #modal {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      width: 100%; max-width: 860px;
+      box-shadow: 0 30px 80px rgba(0,0,0,.6);
+      animation: modalIn .4s cubic-bezier(.4,0,.2,1) forwards;
+      position: relative;
+    }
+    @keyframes modalIn {
+      from { opacity: 0; transform: scale(.96) translateY(20px); }
+      to   { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .modal-close {
+      position: absolute; top: 18px; left: 18px;
+      width: 36px; height: 36px; border-radius: 50%;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid var(--border);
+      cursor: pointer; display: grid; place-items: center;
+      font-size: 1rem; color: var(--muted);
+      transition: all .3s; z-index: 10;
+    }
+    .modal-close:hover { background: rgba(229,75,75,.15); color: #e54b4b; border-color: rgba(229,75,75,.3); }
+
+    .modal-img-wrap { position: relative; height: 320px; overflow: hidden; border-radius: 24px 24px 0 0; }
+    .modal-img { width: 100%; height: 100%; object-fit: cover; }
+    .modal-img-gradient {
+      position: absolute; inset: 0;
+      background: linear-gradient(0deg, var(--surface) 0%, transparent 60%);
+    }
+
+    .modal-body { padding: 32px; }
+    .modal-cats { display: flex; gap: 10px; margin-bottom: 16px; flex-wrap: wrap; }
+    .modal-cat-badge {
+      padding: 5px 14px; border-radius: 999px;
+      font-size: .78rem; font-weight: 600; letter-spacing: .5px;
+    }
+    .modal-cat-badge.cat  { background: rgba(212,175,55,.12); color: var(--gold); border: 1px solid rgba(212,175,55,.2); }
+    .modal-cat-badge.area { background: rgba(13,115,119,.12); color: var(--teal); border: 1px solid rgba(13,115,119,.2); }
+
+    .modal-title {
+      font-family: 'Scheherazade New', serif;
+      font-size: clamp(1.6rem, 3vw, 2.4rem);
+      font-weight: 800; color: var(--white);
+      margin-bottom: 24px; line-height: 1.25;
+    }
+
+    .modal-tabs {
+      display: flex; gap: 0; border-bottom: 1px solid var(--border);
+      margin-bottom: 28px;
+    }
+    .modal-tab {
+      padding: 12px 24px; cursor: pointer;
+      font-size: .9rem; font-weight: 600; color: var(--muted);
+      border-bottom: 2px solid transparent; margin-bottom: -1px;
+      transition: all .3s; font-family: 'Tajawal', sans-serif;
+    }
+    .modal-tab.active { color: var(--gold); border-color: var(--gold); }
+
+    .tab-content { display: none; }
+    .tab-content.active { display: block; }
+
+    /* Ingredients grid */
+    .ingredients-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+      gap: 12px;
+    }
+    .ingredient-item {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 14px 10px;
+      text-align: center;
+      transition: border-color .3s;
+    }
+    .ingredient-item:hover { border-color: rgba(212,175,55,.3); }
+    .ingredient-img {
+      width: 50px; height: 50px; object-fit: contain;
+      margin: 0 auto 8px; display: block;
+      filter: drop-shadow(0 2px 6px rgba(0,0,0,.4));
+    }
+    .ingredient-name { font-size: .8rem; color: var(--text); font-weight: 500; }
+    .ingredient-measure { font-size: .72rem; color: var(--gold); margin-top: 3px; }
+
+    /* Instructions */
+    .instructions-text {
+      color: var(--text); line-height: 2; font-size: 1rem;
+      white-space: pre-line;
+    }
+
+    .yt-btn {
+      display: inline-flex; align-items: center; gap: 10px;
+      margin-top: 24px; padding: 12px 28px; border-radius: 999px;
+      background: rgba(255,0,0,.12); border: 1px solid rgba(255,0,0,.25);
+      color: #ff4444; font-weight: 700; font-size: .95rem;
+      text-decoration: none; cursor: pointer;
+      transition: all .3s; font-family: 'Tajawal', sans-serif;
+    }
+    .yt-btn:hover { background: rgba(255,0,0,.22); transform: translateY(-1px); }
+
+    /* ─── RAMADAN TIPS SECTION ─── */
+    #tips-section {
+      position: relative; z-index: 1;
+      padding: 80px 5vw;
+      background: var(--deep);
+      border-top: 1px solid var(--border);
+    }
+
+    .tips-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 24px; margin-top: 40px;
+    }
+    .tip-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 32px 28px;
+      position: relative; overflow: hidden;
+      transition: transform .3s, box-shadow .3s;
+    }
+    .tip-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 40px rgba(0,0,0,.3);
+    }
+    .tip-card::before {
+      content: attr(data-num);
+      position: absolute; top: -10px; right: 20px;
+      font-family: 'Cinzel Decorative', serif;
+      font-size: 5rem; font-weight: 700;
+      color: rgba(212,175,55,0.06); line-height: 1;
+      pointer-events: none;
+    }
+    .tip-icon { font-size: 2.4rem; margin-bottom: 16px; }
+    .tip-title { font-size: 1.1rem; font-weight: 700; color: var(--white); margin-bottom: 10px; }
+    .tip-text { font-size: .9rem; color: var(--muted); line-height: 1.8; }
+
+    /* ─── FAVORITES SECTION ─── */
+    #fav-section {
+      position: relative; z-index: 1;
+      padding: 80px 5vw;
+    }
+
+    /* ─── FOOTER ─── */
+    footer {
+      position: relative; z-index: 1;
+      background: var(--deep);
+      border-top: 1px solid var(--border);
+      padding: 48px 5vw 24px;
+      text-align: center;
+    }
+    .footer-logo {
+      font-family: 'Scheherazade New', serif;
+      font-size: 2rem; font-weight: 700;
+      background: linear-gradient(135deg, var(--gold), var(--gold2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 8px;
+    }
+    .footer-sub { color: var(--muted); font-size: .85rem; margin-bottom: 32px; }
+    .footer-divider { height: 1px; background: var(--border); margin: 24px 0; }
+    .footer-copy { color: var(--muted); font-size: .8rem; }
+    .footer-copy a { color: var(--gold); text-decoration: none; }
+
+    /* ─── DEVELOPER CREDIT ─── */
+    .footer-dev {
+      display: flex; flex-direction: column; align-items: center; gap: 14px;
+      margin-top: 8px;
+    }
+    .footer-dev-label {
+      font-size: .82rem; color: var(--muted); letter-spacing: .5px;
+    }
+    .footer-dev-name {
+      font-family: 'Scheherazade New', serif;
+      font-size: 1.15rem; font-weight: 800; letter-spacing: 1px;
+      background: linear-gradient(135deg, #a07820, #d4af37, #f0d060);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .tg-btn {
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 12px 30px; border-radius: 999px;
+      background: linear-gradient(135deg, #0088cc, #29b6f6);
+      color: #fff; font-family: 'Tajawal', sans-serif;
+      font-size: .92rem; font-weight: 700; letter-spacing: .5px;
+      text-decoration: none; border: none; cursor: pointer;
+      box-shadow: 0 4px 22px rgba(41,182,246,.35);
+      transition: transform .3s, box-shadow .3s;
+    }
+    .tg-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 32px rgba(41,182,246,.55);
+    }
+    .tg-btn svg { flex-shrink: 0; }
+
+    /* ─── TOAST ─── */
+    #toast {
+      position: fixed; bottom: 28px; right: 28px; z-index: 3000;
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 14px 22px;
+      color: var(--text); font-size: .9rem; font-weight: 500;
+      display: flex; align-items: center; gap: 10px;
+      transform: translateX(120%); transition: transform .4s cubic-bezier(.4,0,.2,1);
+      max-width: 300px;
+    }
+    #toast.show { transform: translateX(0); }
+    .toast-icon { font-size: 1.1rem; }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .nav-links.open {
+        display: flex; flex-direction: column;
+        position: fixed; top: 70px; left: 0; right: 0;
+        background: rgba(10,13,20,.97);
+        padding: 24px; border-bottom: 1px solid var(--border);
+        gap: 1rem;
+      }
+      .burger { display: flex; }
+      #hero-meal { flex-direction: column; }
+      #hero-meal-img { width: 100%; height: 220px; }
+      .modal-body { padding: 20px; }
+    }
+
+    /* ─── SCROLL ANIMATION ─── */
+    .reveal { opacity: 0; transform: translateY(30px); transition: opacity .6s ease, transform .6s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* Islamic pattern overlay subtle */
+    .pattern-overlay {
+      position: absolute; inset: 0; z-index: 0;
+      opacity: .025;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Cpath fill='%23d4af37' d='M30 0l5 10H25L30 0zm0 60l5-10H25l5 10zM0 30l10-5V25L0 30zm60 0l-10-5v10L60 30zM30 20a10 10 0 100 20 10 10 0 000-20z'/%3E%3C/svg%3E");
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ═══ NAVBAR ═══ -->
+  <nav id="navbar">
+    <div class="nav-logo">مائدة رمضان <span>✦</span></div>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="#hero">الرئيسية</a></li>
+      <li><a href="#categories-section">الفئات</a></li>
+      <li><a href="#meals-section">الوصفات</a></li>
+      <li><a href="#fav-section">المفضلة</a></li>
+      <li><a href="#tips-section">نصائح</a></li>
+    </ul>
+    <div style="display:flex;gap:12px;align-items:center">
+      <button class="nav-search-btn" onclick="document.getElementById('search-input').focus(); document.getElementById('search-section').scrollIntoView({behavior:'smooth'})">🔍</button>
+      <div class="burger" id="burger" onclick="toggleMenu()">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ═══ HERO ═══ -->
+  <section id="hero">
+    <div class="pattern-overlay"></div>
+    <!-- Crescent Moon -->
+    <div class="crescent"></div>
+    <!-- Stars -->
+    <div class="star" style="top:15%;left:10%;animation-delay:0s;width:3px;height:3px"></div>
+    <div class="star" style="top:25%;left:25%;animation-delay:.5s;width:2px;height:2px"></div>
+    <div class="star" style="top:10%;left:40%;animation-delay:1s"></div>
+    <div class="star" style="top:30%;right:20%;animation-delay:.3s;width:3px;height:3px"></div>
+    <div class="star" style="top:20%;left:60%;animation-delay:.8s;width:2px;height:2px"></div>
+    <div class="star" style="top:5%;right:30%;animation-delay:1.2s"></div>
+    <div class="star" style="top:40%;left:8%;animation-delay:.2s;width:2px;height:2px"></div>
+    <div class="star" style="top:8%;right:15%;animation-delay:.7s;width:3px;height:3px"></div>
+
+    <div class="hero-inner">
+      <div class="hero-tag">رمضان كريم ١٤٤٦</div>
+      <h1 class="hero-title">مائدة رمضان الفاخرة</h1>
+      <p class="hero-sub">
+        استكشف آلاف الوصفات الشهية من مختلف المطابخ العالمية.
+        من الحلويات الشرقية إلى الأطباق الرئيسية الغنية — رفقة أحبائك على مائدة إفطار لا تُنسى.
+      </p>
+      <div class="hero-actions">
+        <button class="btn-primary" onclick="loadRandom()">🎲 وجبة عشوائية</button>
+        <button class="btn-outline" onclick="document.getElementById('categories-section').scrollIntoView({behavior:'smooth'})">استعرض الفئات</button>
+      </div>
+
+      <div id="hero-meal" onclick="openMealById(heroMealId)">
+        <img id="hero-meal-img" src="https://via.placeholder.com/220x200/1c2238/d4af37?text=..." alt="وجبة اليوم" />
+        <div class="hero-meal-info">
+          <div class="hero-meal-label">✦ وجبة اليوم</div>
+          <div class="hero-meal-name" id="hero-meal-name">جاري التحميل...</div>
+          <div class="hero-meal-cat">الفئة: <span id="hero-meal-cat">—</span></div>
+          <button class="btn-sm">عرض الوصفة ←</button>
+        </div>
+      </div>
+    </div>
+    <div class="geo-ornament"></div>
+  </section>
+
+  <!-- ═══ SEARCH ═══ -->
+  <section id="search-section">
+    <div class="section-header">
+      <div class="section-label">🔍 البحث</div>
+      <h2 class="section-title">ابحث عن وصفتك المفضلة</h2>
+      <div class="section-divider"></div>
+    </div>
+    <div class="search-box">
+      <div class="search-input-wrap">
+        <input type="text" id="search-input" placeholder="اكتب اسم الوجبة بالإنجليزية مثل: Chicken, Rice, Soup..." />
+        <span class="search-icon">🔍</span>
+      </div>
+      <button id="search-btn" onclick="searchMeals()">بحث</button>
+    </div>
+  </section>
+
+  <!-- ═══ CATEGORIES ═══ -->
+  <section id="categories-section" class="reveal">
+    <div class="section-header">
+      <div class="section-label">🍽️ الفئات</div>
+      <h2 class="section-title">استعرض حسب الفئة</h2>
+      <div class="section-divider"></div>
+    </div>
+    <div class="cats-grid" id="cats-grid">
+      <div class="loader-wrap"><div class="loader"></div></div>
+    </div>
+  </section>
+
+  <!-- ═══ MEALS ═══ -->
+  <section id="meals-section">
+    <div class="meals-header">
+      <h2 class="meals-title" id="meals-title">الوصفات المميزة</h2>
+      <div class="meals-count" id="meals-count">0 وصفة</div>
+    </div>
+    <div class="meals-grid" id="meals-grid">
+      <div class="loader-wrap"><div class="loader"></div></div>
+    </div>
+  </section>
+
+  <!-- ═══ FAVORITES ═══ -->
+  <section id="fav-section" class="reveal" style="display:none">
+    <div class="section-header">
+      <div class="section-label">❤️ المفضلة</div>
+      <h2 class="section-title">وصفاتي المحفوظة</h2>
+      <div class="section-divider"></div>
+    </div>
+    <div class="meals-grid" id="fav-grid"></div>
+  </section>
+
+  <!-- ═══ TIPS ═══ -->
+  <section id="tips-section" class="reveal">
+    <div class="section-header">
+      <div class="section-label">💡 نصائح</div>
+      <h2 class="section-title">نصائح رمضانية ذهبية</h2>
+      <div class="section-divider"></div>
+    </div>
+    <div class="tips-grid">
+      <div class="tip-card" data-num="01">
+        <div class="tip-icon">🌙</div>
+        <div class="tip-title">وجبة السحور المثالية</div>
+        <div class="tip-text">اختر الأطعمة الغنية بالبروتين والألياف مثل البيض والشوفان لتمدك بالطاقة طوال اليوم وتقليل الشعور بالجوع.</div>
+      </div>
+      <div class="tip-card" data-num="02">
+        <div class="tip-icon">💧</div>
+        <div class="tip-title">الترطيب بعد الإفطار</div>
+        <div class="tip-text">احرص على شرب 8 أكواب ماء على الأقل بين الإفطار والسحور. ابدأ بالتمر والماء فهما سنة نبوية وتغذية مثالية.</div>
+      </div>
+      <div class="tip-card" data-num="03">
+        <div class="tip-icon">🍲</div>
+        <div class="tip-title">الشوربة أولاً دائماً</div>
+        <div class="tip-text">ابدأ إفطارك بشوربة دافئة لتهيئة المعدة بعد يوم من الصيام. شوربة العدس والخضروات خيارات رائعة ومغذية.</div>
+      </div>
+      <div class="tip-card" data-num="04">
+        <div class="tip-icon">🥗</div>
+        <div class="tip-title">التنويع في الخضروات</div>
+        <div class="tip-text">أضف الفتوش والتبولة وسلطة الخيار إلى مائدتك. الخضروات الطازجة تمد جسمك بالفيتامينات والمعادن الضرورية.</div>
+      </div>
+      <div class="tip-card" data-num="05">
+        <div class="tip-icon">🍮</div>
+        <div class="tip-title">الحلويات باعتدال</div>
+        <div class="tip-text">الكنافة والقطايف والقشطة من أشهى حلويات رمضان. تناولها باعتدال مع كوب من الشاي الأخضر للمتعة الكاملة.</div>
+      </div>
+      <div class="tip-card" data-num="06">
+        <div class="tip-icon">🤲</div>
+        <div class="tip-title">مشاركة الخير</div>
+        <div class="tip-text">رمضان شهر العطاء. شارك مائدتك مع الجيران والمحتاجين. إطعام الصائم أجر عظيم وبركة في البيوت.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ FOOTER ═══ -->
+  <footer>
+    <div class="footer-logo">مائدة رمضان</div>
+    <div class="footer-sub">وصفات رمضانية بلمسة عالمية ✦ رمضان كريم</div>
+    <div class="footer-divider"></div>
+    <div class="footer-dev">
+      <div class="footer-dev-label">💻 تصميم وبرمجة</div>
+      <div class="footer-dev-name">GASRI NADJI</div>
+      <a class="tg-btn" href="https://t.me/ffdks" target="_blank" rel="noopener">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="white">
+          <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
+        </svg>
+        تواصل معنا — @ffdks
+      </a>
+    </div>
+  </footer>
+
+  <!-- ═══ MEAL MODAL ═══ -->
+  <div id="modal-overlay" onclick="closeModal(event)">
+    <div id="modal">
+      <button class="modal-close" onclick="closeModal(null)">✕</button>
+      <div class="modal-img-wrap">
+        <img class="modal-img" id="modal-img" src="" alt="" />
+        <div class="modal-img-gradient"></div>
+      </div>
+      <div class="modal-body">
+        <div class="modal-cats" id="modal-cats"></div>
+        <h2 class="modal-title" id="modal-title"></h2>
+        <div class="modal-tabs">
+          <div class="modal-tab active" onclick="switchTab('ingredients', this)">المكونات</div>
+          <div class="modal-tab" onclick="switchTab('instructions', this)">طريقة التحضير</div>
+        </div>
+        <div class="tab-content active" id="tab-ingredients">
+          <div class="ingredients-grid" id="ingredients-grid"></div>
+        </div>
+        <div class="tab-content" id="tab-instructions">
+          <div class="instructions-text" id="instructions-text"></div>
+          <a class="yt-btn" id="yt-link" href="" target="_blank">▶ شاهد الوصفة على يوتيوب</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ TOAST ═══ -->
+  <div id="toast"><span class="toast-icon">✦</span><span id="toast-msg"></span></div>
+
+<script>
+  /* ══════════════════════════════════════
+     STATE
+  ══════════════════════════════════════ */
+  const API = 'https://www.themealdb.com/api/json/v1/1';
+  let heroMealId = null;
+  let favorites = JSON.parse(localStorage.getItem('ramadan_favs') || '[]');
+  let currentMeals = [];
+
+  /* ══════════════════════════════════════
+     INIT
+  ══════════════════════════════════════ */
+  document.addEventListener('DOMContentLoaded', () => {
+    loadHeroMeal();
+    loadCategories();
+    loadInitialMeals();
+    renderFavorites();
+    initScrollReveal();
+    initNavScroll();
+
+    document.getElementById('search-input').addEventListener('keyup', e => {
+      if (e.key === 'Enter') searchMeals();
+    });
+  });
+
+  /* ══════════════════════════════════════
+     NAVBAR
+  ══════════════════════════════════════ */
+  function initNavScroll() {
+    window.addEventListener('scroll', () => {
+      document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 50);
+    });
+  }
+  function toggleMenu() {
+    document.getElementById('nav-links').classList.toggle('open');
+  }
+
+  /* ══════════════════════════════════════
+     SCROLL REVEAL
+  ══════════════════════════════════════ */
+  function initScrollReveal() {
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+  }
+
+  /* ══════════════════════════════════════
+     HERO MEAL
+  ══════════════════════════════════════ */
+  async function loadHeroMeal() {
+    try {
+      const r = await fetch(`${API}/random.php`);
+      const d = await r.json();
+      const m = d.meals[0];
+      heroMealId = m.idMeal;
+      document.getElementById('hero-meal-img').src = m.strMealThumb;
+      document.getElementById('hero-meal-name').textContent = m.strMeal;
+      document.getElementById('hero-meal-cat').textContent = m.strCategory;
+    } catch(e) {}
+  }
+
+  /* ══════════════════════════════════════
+     CATEGORIES
+  ══════════════════════════════════════ */
+  async function loadCategories() {
+    try {
+      const r = await fetch(`${API}/categories.php`);
+      const d = await r.json();
+      renderCategories(d.categories);
+    } catch(e) {
+      document.getElementById('cats-grid').innerHTML = '<p style="color:var(--muted);padding:20px">تعذّر تحميل الفئات</p>';
+    }
+  }
+
+  function renderCategories(cats) {
+    const grid = document.getElementById('cats-grid');
+    grid.innerHTML = cats.map(c => `
+      <div class="cat-card" onclick="filterByCategory('${c.strCategory}', this)">
+        <img class="cat-img" src="${c.strCategoryThumb}" alt="${c.strCategory}" loading="lazy" />
+        <div class="cat-name">${c.strCategory}</div>
+      </div>
+    `).join('');
+  }
+
+  function filterByCategory(cat, el) {
+    document.querySelectorAll('.cat-card').forEach(c => c.classList.remove('active'));
+    el.classList.add('active');
+    fetchByCategory(cat);
+    document.getElementById('meals-section').scrollIntoView({ behavior: 'smooth' });
+  }
+
+  async function fetchByCategory(cat) {
+    setMealsLoading(`فئة: ${cat}`);
+    try {
+      const r = await fetch(`${API}/filter.php?c=${encodeURIComponent(cat)}`);
+      const d = await r.json();
+      renderMeals(d.meals || [], `فئة: ${cat}`);
+    } catch(e) { showEmpty(); }
+  }
+
+  /* ══════════════════════════════════════
+     INITIAL MEALS (Chicken)
+  ══════════════════════════════════════ */
+  async function loadInitialMeals() {
+    setMealsLoading('وصفات مميزة');
+    try {
+      const r = await fetch(`${API}/filter.php?c=Chicken`);
+      const d = await r.json();
+      renderMeals((d.meals || []).slice(0, 12), 'وصفات الدجاج المميزة');
+    } catch(e) { showEmpty(); }
+  }
+
+  /* ══════════════════════════════════════
+     SEARCH
+  ══════════════════════════════════════ */
+  async function searchMeals() {
+    const q = document.getElementById('search-input').value.trim();
+    if (!q) { showToast('يرجى إدخال اسم وجبة للبحث'); return; }
+    setMealsLoading(`نتائج: "${q}"`);
+    document.getElementById('meals-section').scrollIntoView({ behavior: 'smooth' });
+    try {
+      const r = await fetch(`${API}/search.php?s=${encodeURIComponent(q)}`);
+      const d = await r.json();
+      renderMeals(d.meals || [], `نتائج البحث: "${q}"`);
+    } catch(e) { showEmpty(); }
+  }
+
+  /* ══════════════════════════════════════
+     RANDOM
+  ══════════════════════════════════════ */
+  async function loadRandom() {
+    try {
+      const r = await fetch(`${API}/random.php`);
+      const d = await r.json();
+      openMealModal(d.meals[0]);
+    } catch(e) {}
+  }
+
+  /* ══════════════════════════════════════
+     RENDER MEALS
+  ══════════════════════════════════════ */
+  function setMealsLoading(title) {
+    document.getElementById('meals-title').textContent = title;
+    document.getElementById('meals-count').textContent = '...';
+    document.getElementById('meals-grid').innerHTML = '<div class="loader-wrap"><div class="loader"></div></div>';
+  }
+
+  function renderMeals(meals, title = '') {
+    if (title) document.getElementById('meals-title').textContent = title;
+    document.getElementById('meals-count').textContent = `${meals.length} وصفة`;
+    currentMeals = meals;
+
+    if (!meals.length) { showEmpty(); return; }
+
+    document.getElementById('meals-grid').innerHTML = meals.map(m => `
+      <div class="meal-card" onclick="openMealById('${m.idMeal}')">
+        <div class="meal-card-img-wrap">
+          <img class="meal-card-img" src="${m.strMealThumb}/medium" alt="${m.strMeal}" loading="lazy" />
+          <div class="meal-card-overlay"></div>
+          ${m.strCategory ? `<div class="meal-card-badge">${m.strCategory}</div>` : ''}
+          <div class="meal-card-fav ${favorites.includes(m.idMeal) ? 'active' : ''}"
+               onclick="toggleFav(event, '${m.idMeal}', '${encodeURIComponent(m.strMeal)}', '${m.strMealThumb}')">
+            ${favorites.includes(m.idMeal) ? '❤️' : '🤍'}
+          </div>
+        </div>
+        <div class="meal-card-body">
+          <div class="meal-card-name">${m.strMeal}</div>
+          <div class="meal-card-meta">
+            ${m.strArea ? `<span class="meta-tag area">🌍 ${m.strArea}</span>` : ''}
+            ${m.strCategory ? `<span class="meta-tag">${m.strCategory}</span>` : ''}
+          </div>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  function showEmpty() {
+    document.getElementById('meals-grid').innerHTML = `
+      <div class="empty-state">
+        <div class="empty-icon">🍽️</div>
+        <div class="empty-text">لم يتم العثور على وصفات. جرب كلمة بحث مختلفة.</div>
+      </div>`;
+    document.getElementById('meals-count').textContent = '0 وصفة';
+  }
+
+  /* ══════════════════════════════════════
+     MODAL
+  ══════════════════════════════════════ */
+  async function openMealById(id) {
+    if (!id) return;
+    try {
+      const r = await fetch(`${API}/lookup.php?i=${id}`);
+      const d = await r.json();
+      openMealModal(d.meals[0]);
+    } catch(e) {}
+  }
+
+  function openMealModal(meal) {
+    if (!meal) return;
+
+    document.getElementById('modal-img').src = meal.strMealThumb;
+    document.getElementById('modal-title').textContent = meal.strMeal;
+
+    // Badges
+    let cats = '';
+    if (meal.strCategory) cats += `<span class="modal-cat-badge cat">${meal.strCategory}</span>`;
+    if (meal.strArea) cats += `<span class="modal-cat-badge area">🌍 ${meal.strArea}</span>`;
+    document.getElementById('modal-cats').innerHTML = cats;
+
+    // Ingredients
+    const ingGrid = document.getElementById('ingredients-grid');
+    let ings = '';
+    for (let i = 1; i <= 20; i++) {
+      const ing = meal[`strIngredient${i}`];
+      const mes = meal[`strMeasure${i}`];
+      if (ing && ing.trim()) {
+        const slug = ing.replace(/ /g, '_');
+        ings += `
+          <div class="ingredient-item">
+            <img class="ingredient-img" src="https://www.themealdb.com/images/ingredients/${slug}-small.png"
+                 alt="${ing}" onerror="this.style.display='none'" loading="lazy" />
+            <div class="ingredient-name">${ing}</div>
+            <div class="ingredient-measure">${mes || ''}</div>
+          </div>`;
+      }
+    }
+    ingGrid.innerHTML = ings;
+
+    // Instructions
+    document.getElementById('instructions-text').textContent = meal.strInstructions || 'لا تتوفر تعليمات.';
+    const ytLink = document.getElementById('yt-link');
+    if (meal.strYoutube) {
+      ytLink.href = meal.strYoutube;
+      ytLink.style.display = 'inline-flex';
+    } else {
+      ytLink.style.display = 'none';
+    }
+
+    // Reset tabs
+    document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.modal-tab').forEach(t => t.classList.remove('active'));
+    document.getElementById('tab-ingredients').classList.add('active');
+    document.querySelectorAll('.modal-tab')[0].classList.add('active');
+
+    document.getElementById('modal-overlay').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeModal(e) {
+    if (e && e.target !== document.getElementById('modal-overlay')) return;
+    document.getElementById('modal-overlay').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  function switchTab(tab, el) {
+    document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.modal-tab').forEach(t => t.classList.remove('active'));
+    document.getElementById(`tab-${tab}`).classList.add('active');
+    el.classList.add('active');
+  }
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') closeModal(null);
+  });
+
+  /* ══════════════════════════════════════
+     FAVORITES
+  ══════════════════════════════════════ */
+  function toggleFav(e, id, nameEncoded, thumb) {
+    e.stopPropagation();
+    const name = decodeURIComponent(nameEncoded);
+    const idx = favorites.indexOf(id);
+    const el = e.currentTarget;
+
+    if (idx === -1) {
+      favorites.push(id);
+      el.textContent = '❤️';
+      el.classList.add('active');
+      showToast(`❤️ تمت الإضافة إلى المفضلة`);
+    } else {
+      favorites.splice(idx, 1);
+      el.textContent = '🤍';
+      el.classList.remove('active');
+      showToast(`💔 تمت الإزالة من المفضلة`);
+    }
+
+    localStorage.setItem('ramadan_favs', JSON.stringify(favorites));
+    renderFavorites();
+  }
+
+  function renderFavorites() {
+    const sec = document.getElementById('fav-section');
+    const grid = document.getElementById('fav-grid');
+
+    if (!favorites.length) { sec.style.display = 'none'; return; }
+    sec.style.display = 'block';
+
+    // Fetch each favorite
+    const promises = favorites.slice(0, 8).map(id =>
+      fetch(`${API}/lookup.php?i=${id}`).then(r => r.json()).then(d => d.meals[0])
+    );
+    Promise.all(promises).then(meals => {
+      grid.innerHTML = meals.filter(Boolean).map(m => `
+        <div class="meal-card" onclick="openMealById('${m.idMeal}')">
+          <div class="meal-card-img-wrap">
+            <img class="meal-card-img" src="${m.strMealThumb}/medium" alt="${m.strMeal}" loading="lazy" />
+            <div class="meal-card-overlay"></div>
+            ${m.strCategory ? `<div class="meal-card-badge">${m.strCategory}</div>` : ''}
+            <div class="meal-card-fav active"
+                 onclick="toggleFav(event, '${m.idMeal}', '${encodeURIComponent(m.strMeal)}', '${m.strMealThumb}')">❤️</div>
+          </div>
+          <div class="meal-card-body">
+            <div class="meal-card-name">${m.strMeal}</div>
+            <div class="meal-card-meta">
+              ${m.strArea ? `<span class="meta-tag area">🌍 ${m.strArea}</span>` : ''}
+              ${m.strCategory ? `<span class="meta-tag">${m.strCategory}</span>` : ''}
+            </div>
+          </div>
+        </div>
+      `).join('');
+    });
+  }
+
+  /* ══════════════════════════════════════
+     TOAST
+  ══════════════════════════════════════ */
+  let toastTimer;
+  function showToast(msg) {
+    const toast = document.getElementById('toast');
+    document.getElementById('toast-msg').textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove('show'), 3000);
+  }
+</script>
+</body>
+</html>
